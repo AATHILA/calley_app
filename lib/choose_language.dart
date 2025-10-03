@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'main.dart';
+
 
 class ChooseLanguage extends StatefulWidget {
   const ChooseLanguage({super.key});
@@ -29,26 +31,26 @@ class _ChooseLanguageState extends State<ChooseLanguage> {
       backgroundColor: const Color(0xFFF5F5F5),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding:  EdgeInsets.all(width*0.05),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 20),
-              const Text(
+              SizedBox(height: width*0.05),
+              Text(
                 'Choose Your Language',
                 style: TextStyle(
-                  fontSize: 24,
+                  fontSize: width*0.045,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
                 ),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 30),
+              SizedBox(height: width*0.06),
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(width*0.03),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.05),
@@ -58,26 +60,26 @@ class _ChooseLanguageState extends State<ChooseLanguage> {
                     ],
                   ),
                   child: ListView.separated(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding:  EdgeInsets.symmetric(vertical: width*0.03),
                     itemCount: languages.length,
-                    separatorBuilder: (context, index) => const Divider(
-                      height: 1,
-                      indent: 20,
-                      endIndent: 20,
+                    separatorBuilder: (context, index) =>  Divider(
+                      height: width*0.001,
+                      indent: width*0.05,
+                      endIndent: width*0.05,
                     ),
                     itemBuilder: (context, index) {
                       final language = languages[index];
                       final isSelected = selectedLanguage == language['name'];
 
                       return ListTile(
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 8,
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: width*0.04,
+                          vertical: width*0.02,
                         ),
                         title: Text(
                           language['name']!,
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize:width*0.0315,
                             fontWeight: FontWeight.w600,
                             color: isSelected ? Colors.black87 : Colors.black54,
                           ),
@@ -85,29 +87,29 @@ class _ChooseLanguageState extends State<ChooseLanguage> {
                         subtitle: Text(
                           language['native']!,
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: width*0.0271,
                             color: isSelected ? Colors.black54 : Colors.black38,
                           ),
                         ),
                         trailing: Container(
-                          width: 24,
-                          height: 24,
+                          width: width*0.048,
+                          height: width*0.048,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: isSelected
                                   ? const Color(0xFF2563EB)
                                   : Colors.grey.shade300,
-                              width: 2,
+                              width: width*0.004,
                             ),
                             color: isSelected
                                 ? const Color(0xFF2563EB)
                                 : Colors.transparent,
                           ),
                           child: isSelected
-                              ? const Icon(
+                              ?  Icon(
                             Icons.circle,
-                            size: 12,
+                            size: width*0.023,
                             color: Colors.white,
                           )
                               : null,
@@ -122,7 +124,7 @@ class _ChooseLanguageState extends State<ChooseLanguage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+           SizedBox(height: width*0.04),
               ElevatedButton(
                 onPressed: () {
                   // Handle selection
@@ -136,16 +138,16 @@ class _ChooseLanguageState extends State<ChooseLanguage> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF2563EB),
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding:  EdgeInsets.symmetric(vertical: width*0.033),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(width*0.023),
                   ),
                   elevation: 0,
                 ),
-                child: const Text(
+                child: Text(
                   'Select',
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: width*0.033,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
