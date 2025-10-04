@@ -1,7 +1,8 @@
+import 'package:calley_app/auth/sign_up.dart';
 import 'package:flutter/material.dart';
 
-import 'main.dart';
-
+import '../constants/custom_button/select_button.dart';
+import '../main.dart';
 
 class ChooseLanguage extends StatefulWidget {
   const ChooseLanguage({super.key});
@@ -28,29 +29,30 @@ class _ChooseLanguageState extends State<ChooseLanguage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding:  EdgeInsets.all(width*0.05),
+          padding: EdgeInsets.all(width * 0.05),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: width*0.05),
+              SizedBox(height: width * 0.05),
               Text(
                 'Choose Your Language',
                 style: TextStyle(
-                  fontSize: width*0.045,
+                  fontSize: width * 0.045,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
                 ),
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: width*0.06),
+              SizedBox(height: width * 0.06),
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(width*0.03),
+                    color: Color(0xFFF5F5F5),
+                    borderRadius: BorderRadius.circular(width * 0.03),
+                    border: Border.all(color: Colors.grey.shade300, width: 1),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.05),
@@ -59,60 +61,54 @@ class _ChooseLanguageState extends State<ChooseLanguage> {
                       ),
                     ],
                   ),
-                  child: ListView.separated(
-                    padding:  EdgeInsets.symmetric(vertical: width*0.03),
+                  child: ListView.builder(
+                    padding: EdgeInsets.symmetric(vertical: width * 0.03),
                     itemCount: languages.length,
-                    separatorBuilder: (context, index) =>  Divider(
-                      height: width*0.001,
-                      indent: width*0.05,
-                      endIndent: width*0.05,
-                    ),
+
                     itemBuilder: (context, index) {
                       final language = languages[index];
                       final isSelected = selectedLanguage == language['name'];
 
                       return ListTile(
                         contentPadding: EdgeInsets.symmetric(
-                          horizontal: width*0.04,
-                          vertical: width*0.02,
+                          horizontal: width * 0.04,
+                          vertical: width * 0.02,
                         ),
                         title: Text(
                           language['name']!,
                           style: TextStyle(
-                            fontSize:width*0.0315,
+                            fontSize: width * 0.0315,
                             fontWeight: FontWeight.w600,
-                            color: isSelected ? Colors.black87 : Colors.black54,
+                            color: Colors.black87,
                           ),
                         ),
                         subtitle: Text(
                           language['native']!,
                           style: TextStyle(
-                            fontSize: width*0.0271,
-                            color: isSelected ? Colors.black54 : Colors.black38,
+                            fontSize: width * 0.0271,
+                            color: Colors.black54,
                           ),
                         ),
                         trailing: Container(
-                          width: width*0.048,
-                          height: width*0.048,
+                          width: width * 0.048,
+                          height: width * 0.048,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: isSelected
-                                  ? const Color(0xFF2563EB)
-                                  : Colors.grey.shade300,
-                              width: width*0.004,
+                              color: Colors.black,
+                              width: width * 0.004,
                             ),
-                            color: isSelected
-                                ? const Color(0xFF2563EB)
-                                : Colors.transparent,
+                            color:
+                                isSelected ? Colors.black : Colors.transparent,
                           ),
-                          child: isSelected
-                              ?  Icon(
-                            Icons.circle,
-                            size: width*0.023,
-                            color: Colors.white,
-                          )
-                              : null,
+                          child:
+                              isSelected
+                                  ? Icon(
+                                    Icons.circle,
+                                    size: width * 0.023,
+                                    color: Colors.white,
+                                  )
+                                  : null,
                         ),
                         onTap: () {
                           setState(() {
@@ -124,33 +120,15 @@ class _ChooseLanguageState extends State<ChooseLanguage> {
                   ),
                 ),
               ),
-           SizedBox(height: width*0.04),
-              ElevatedButton(
+              SizedBox(height: width * 0.04),
+              CustomButton(
+                text: 'Select',
                 onPressed: () {
-                  // Handle selection
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Selected: $selectedLanguage'),
-                      duration: const Duration(seconds: 2),
-                    ),
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => RegistrationPage()),
                   );
                 },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
-                  foregroundColor: Colors.white,
-                  padding:  EdgeInsets.symmetric(vertical: width*0.033),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(width*0.023),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  'Select',
-                  style: TextStyle(
-                    fontSize: width*0.033,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
               ),
             ],
           ),

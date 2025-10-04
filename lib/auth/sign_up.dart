@@ -1,4 +1,13 @@
+import 'package:calley_app/auth/sign_in.dart';
+import 'package:calley_app/services/auth_service.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+
+import '../constants/custom_widget/build_textfield.dart';
+import '../constants/custom_widget/custom_text.dart';
+import '../main.dart';
+import '../models/register_request.dart';
+import 'otp_verification.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -23,43 +32,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
     super.dispose();
   }
 
-  Widget _buildTextField({
-    required String hint,
-    required IconData icon,
-    required TextEditingController controller,
-    bool isPassword = false,
-    TextInputType? keyboardType,
-  }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: TextField(
-        controller: controller,
-        obscureText: isPassword,
-        keyboardType: keyboardType,
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 15,
-          ),
-          suffixIcon: Icon(
-            icon,
-            color: Colors.grey.shade600,
-            size: 20,
-          ),
-          border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 16,
-          ),
-        ),
-      ),
-    );
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -71,118 +44,122 @@ class _RegistrationPageState extends State<RegistrationPage> {
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Column(
               children: [
-                const SizedBox(height: 40),
-                // Logo
+                 SizedBox(height: width*0.08),
                 Container(
-                  width: 228,
-                  height: 60,
+                  width: width*0.6,
+                  height: width*0.3,
                   child: Image.asset(
-                    "assets/logo.png",
+                    "assets/images/logo.png",
                     fit: BoxFit.contain,
                   ),
                 ),
 
-                const SizedBox(height: 40),
-                // Welcome Card
+                SizedBox(height: width*0.06),
                 Container(
-                  padding: const EdgeInsets.all(24),
+                  margin: EdgeInsets.symmetric(vertical: width * 0.07),
+                  width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
+                    color: Color(0xFFF5F5F5),
+                    borderRadius: BorderRadius.circular(width*0.03),
+                    border: Border.all(
+                      color: Colors.grey.shade300,
+                      width: 1,
+                    ),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.05),
-                        blurRadius: 20,
-                        offset: const Offset(0, 4),
+                        blurRadius: 10,
+                        offset: const Offset(0, 2),
                       ),
+
                     ],
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        'Welcome!',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
+                      SizedBox(
+                        height: width*0.05,
                       ),
-                      const SizedBox(height: 8),
+                      customText(
+                        text: 'Welcome!',
+                        fontSize: width * 0.1,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                      SizedBox(height: 8),
                       Text(
                         'Please register to continue',
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: width*0.04,
                           color: Colors.grey.shade600,
                         ),
                       ),
-                      const SizedBox(height: 30),
-                      // Name Field
-                      _buildTextField(
+                       SizedBox(height: width*0.06),
+                      buildTextField(
                         hint: 'Name',
                         icon: Icons.person_outline,
                         controller: _nameController,
                       ),
-                      const SizedBox(height: 16),
-                      // Email Field
-                      _buildTextField(
+                       SizedBox(height: width*0.02),
+
+                      buildTextField(
                         hint: 'Email address',
                         icon: Icons.mail_outline,
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                       ),
-                      const SizedBox(height: 16),
+                       SizedBox(height: width*0.02),
                       // Password Field
-                      _buildTextField(
+                      buildTextField(
                         hint: 'Password',
                         icon: Icons.lock_outline,
                         controller: _passwordController,
                         isPassword: true,
                       ),
-                      const SizedBox(height: 16),
-                      // Country Code + WhatsApp
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.grey.shade200),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 16,
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 24,
-                              height: 16,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(2),
+                       SizedBox(height: width*0.02),
+
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                          height: width*0.12,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(width*0.03),
+                            border: Border.all(color: Colors.grey.shade400),
+                          ),
+                          padding:  EdgeInsets.symmetric(
+                            horizontal: width*0.03,
+                            vertical: width*0.025,
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: width*0.036,
+                                height: width*0.03,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                                child: const Text(
+                                  '🇮🇳',
+                                  style: TextStyle(fontSize: 16),
+                                ),
                               ),
-                              child: const Text(
-                                '🇮🇳',
-                                style: TextStyle(fontSize: 16),
+                              const SizedBox(width: 8),
+                              Text(
+                                '+91',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: Colors.grey.shade800,
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              '+91',
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: Colors.grey.shade800,
-                              ),
-                            ),
-                            const Spacer(),
-                            Icon(
-                              Icons.abc_outlined,
-                              color: Colors.grey.shade600,
-                              size: 20,
-                            ),
-                          ],
+                              const Spacer(),
+                            Image.asset('assets/icons/whatsapp.png')
+                            ],
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),
                       // Mobile Number Field
-                      _buildTextField(
+                      buildTextField(
                         hint: 'Mobile number',
                         icon: Icons.phone_android_outlined,
                         controller: _mobileController,
@@ -231,38 +208,71 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         ],
                       ),
                       const SizedBox(height: 20),
-                      // Sign In Link
                       RichText(
-                        text: const TextSpan(
-                          style: TextStyle(
+                        text: TextSpan(
+                          style: const TextStyle(
                             fontSize: 14,
                             color: Colors.black87,
                           ),
                           children: [
-                            TextSpan(text: 'Already have an account? '),
+                            const TextSpan(text: 'Already have an account? '),
                             TextSpan(
                               text: 'Sign In',
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Color(0xFF2563EB),
                                 fontWeight: FontWeight.w600,
                               ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => LoginScreen()),
+                                  );
+                                },
                             ),
                           ],
                         ),
                       ),
+
                       const SizedBox(height: 24),
                       // Sign Up Button
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
-                          onPressed: () {
+                          onPressed: () async {
                             if (_agreedToTerms) {
-                              // Handle sign up
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Sign Up Successful!'),
-                                ),
+                              final name = _nameController.text.trim();
+                              final email = _emailController.text.trim();
+                              final password = _passwordController.text.trim();
+
+                              if (name.isEmpty || email.isEmpty || password.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Please fill all fields')),
+                                );
+                                return;
+                              }
+
+                              final request = RegisterRequest(
+                                username: name,
+                                email: email,
+                                password: password,
                               );
+
+                              final authService = AuthService();
+                              final response = await authService.registerUser(request);
+
+                              if (response.success) {
+
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => OtpVerificationScreen(email: _emailController.text, username: _nameController.text,)));
+                              } else {
+                                // Show error
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text(response.message)),
+                                );
+                              }
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
@@ -271,6 +281,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                               );
                             }
                           },
+
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF2563EB),
                             foregroundColor: Colors.white,
@@ -280,7 +291,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             ),
                             elevation: 0,
                           ),
-                          child: const Text(
+                          child:  Text(
                             'Sign Up',
                             style: TextStyle(
                               fontSize: 16,
@@ -288,6 +299,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             ),
                           ),
                         ),
+
                       ),
                     ],
                   ),

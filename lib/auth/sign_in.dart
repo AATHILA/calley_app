@@ -1,4 +1,8 @@
+import 'package:calley_app/auth/sign_up.dart';
 import 'package:flutter/material.dart';
+
+import '../constants/custom_widget/custom_text.dart';
+import '../main.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -16,33 +20,35 @@ class LoginScreen extends StatelessWidget {
             children: [
               const SizedBox(height: 30),
 
-              // Logo
+
               Image.asset(
-                "assets/logo.png",
+                "assets/images/logo.png",
                 width: screenWidth * 0.5,
                 fit: BoxFit.contain,
               ),
 
-              const SizedBox(height: 40),
+               SizedBox(height: width*0.5),
 
-              // Welcome Text
-              const Text(
-                "Welcome",
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+
+              customText(
+                text: 'Welcome!',
+                fontSize: width * 0.1,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
               ),
               const SizedBox(height: 5),
-              const Text(
+               Text(
                 "Please sign-in to continue",
-                style: TextStyle(fontSize: 14, color: Colors.black54),
+                style: TextStyle(fontSize: width*0.04, color: Colors.black54),
               ),
 
-              const SizedBox(height: 30),
+               SizedBox(height: width*0.05),
 
-              // Email Field
+
               TextField(
                 decoration: InputDecoration(
                   labelText: "Email address",
-                  prefixIcon: const Icon(Icons.email_outlined),
+                  prefixIcon:  Icon(Icons.email_outlined),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -51,7 +57,7 @@ class LoginScreen extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // Password Field
+
               TextField(
                 obscureText: true,
                 decoration: InputDecoration(
@@ -63,29 +69,49 @@ class LoginScreen extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 10),
+               SizedBox(height: width*0.02),
 
-              // Forgot Password
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () {},
-                  child: const Text(
+                  child:  Text(
                     "Forgot Password?",
-                    style: TextStyle(color: Colors.black87),
+                    style: TextStyle(color: Colors.black87,fontSize: width*0.04),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 30),
+               SizedBox(height: width*0.5),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text("Don’t have an account? "),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => RegistrationPage()),
+                      );
+                    },
+                    child: const Text(
+                      "Sign Up",
+                      style: TextStyle(
+                        color: Colors.blueAccent,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
 
-              // Sign In Button
+              SizedBox(height: width*0.03),
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: Colors.blueAccent,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -98,25 +124,9 @@ class LoginScreen extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 20),
 
-              // Sign Up text
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text("Don’t have an account? "),
-                  GestureDetector(
-                    onTap: () {},
-                    child: const Text(
-                      "Sign Up",
-                      style: TextStyle(
-                        color: Colors.blue,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+
+
             ],
           ),
         ),
