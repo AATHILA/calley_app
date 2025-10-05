@@ -186,9 +186,9 @@ class _HomePageState extends State<HomePage> {
               size: width * 0.4,
               strokeWidth: width * 0.075,
               segments: [
-                DonutSegment(value: 22, color: Colors.blue), // Done
-                DonutSegment(value: 28, color: Colors.orange), // Pending
-                DonutSegment(value: 9, color: Colors.purple), // Schedule
+                DonutSegment(value: 22, color: Colors.blue),
+                DonutSegment(value: 28, color: Colors.orange),
+                DonutSegment(value: 9, color: Colors.purple),
               ],
             ),
             SizedBox(height: width * 0.28),

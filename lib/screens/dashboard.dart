@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../constants/custom_button/select_button.dart';
 import '../constants/custom_widget/list_drawer.dart';
 import '../helpers/user_helper.dart';
+import '../main.dart';
 
 class DashBoard extends StatefulWidget {
 
@@ -33,8 +34,7 @@ class _DashBoardState extends State<DashBoard> {
   }
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
+
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -91,7 +91,7 @@ class _DashBoardState extends State<DashBoard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Hello $userName',
+                        'Hello ${UserDataHelper.toBeginningSentence(userName)}',
                         style: TextStyle(
                           color: Colors.white70,
                           fontSize: width * 0.04,

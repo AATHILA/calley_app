@@ -115,14 +115,14 @@ Widget buildDrawer(BuildContext context) {
                         style: TextStyle(fontSize: 16),
                         children: [
                           TextSpan(
-                            text: userName,
+                            text: UserDataHelper.toBeginningSentence(userName),
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
                             ),
                           ),
                           TextSpan(
-                            text: '• ',
+                            text: ' • ',
                             style: TextStyle(color: Colors.orangeAccent),
                           ),
                           TextSpan(

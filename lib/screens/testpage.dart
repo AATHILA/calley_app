@@ -74,7 +74,7 @@ class _TestPageState extends State<TestPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        "Hello $userName",
+                        "Hello ${UserDataHelper.toBeginningSentence(userName)}",
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: width * 0.04,

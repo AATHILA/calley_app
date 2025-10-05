@@ -88,7 +88,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
 
         String userName = responseData['username'] ?? responseData['user']?['username'] ?? 'User';
         String userEmail = responseData['email'] ?? widget.email;
-        await UserDataHelper.saveUserData(username: userName, email: userEmail);
+
 
         String savedName = await UserDataHelper.getUserName();
         print('Verified saved name: $savedName');

@@ -7,6 +7,11 @@ class UserDataHelper {
   static const String _keyUserEmail = 'user_email';
   static const String _keyIsLoggedIn = 'is_logged_in';
 
+  static String toBeginningSentence(String text) {
+    if (text.isEmpty) return text;
+    return text[0].toUpperCase() + text.substring(1);
+  }
+
 
   static Future<void> saveUserData({
     required String username,
